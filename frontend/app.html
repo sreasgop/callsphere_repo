@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CallSphere Web Phone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jssip/3.10.0/jssip.min.js"></script> -->
+    <!-- LOCAL REPLACEMENTS -->
+    <!-- <script src="js/sweetalert2.min.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- <script src="js/jssip.min.js"></script> -->
+
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- === VIEW A: AUTHENTICATION === -->
+    <div id="view-auth" class="view-section active">
+        <div class="auth-container">
+            <div class="brand-title"><i class="bi bi-grid-3x3-gap-fill text-primary"></i> CallSphere</div>
+            <p class="brand-subtitle">The SIM-Free Mobile Network</p>
+
+            <form id="form-login">
+                <input type="email" id="login-email" class="form-input" placeholder="Email Address" required>
+                <input type="password" id="login-pass" class="form-input" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Access Network</button>
+                <span class="auth-link" onclick="toggleAuth('register')">New User? Get a UID</span>
+            </form>
+
+            <form id="form-register" style="display: none;">
+                <input type="text" id="reg-name" class="form-input" placeholder="Full Name" required>
+                <input type="email" id="reg-email" class="form-input" placeholder="Email Address" required>
+                <input type="password" id="reg-pass" class="form-input" placeholder="Create Password" required>
+                <button type="submit" class="btn-primary">Generate UID</button>
+                <span class="auth-link" onclick="toggleAuth('login')">Already have a UID? Login</span>
+            </form>
+        </div>
+    </div>
+
+    <!-- === VIEW B: THE WEB PHONE === -->
+    <div id="view-app" class="view-section" style="display: none;">
+        <div class="app-shell">
+
+            <!-- Sidebar Nav -->
+            <nav class="app-nav">
+                <div class="mb-4 text-white fs-4"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+
+                <button class="nav-btn active" onclick="switchTab('dialer')" title="Keypad"><i
+                        class="bi bi-grid-3x3"></i></button>
+                <button class="nav-btn" onclick="switchTab('recents')" title="Recent Calls"><i
+                        class="bi bi-clock-history"></i></button>
+                <button class="nav-btn" onclick="switchTab('contacts')" title="Contacts"><i
+                        class="bi bi-person-lines-fill"></i></button>
+                <button class="nav-btn" onclick="switchTab('groups')" title="Groups"><i
+                        class="bi bi-people"></i></button>
+                <button class="nav-btn" onclick="switchTab('settings')" title="Settings"><i
+                        class="bi bi-gear"></i></button>
+
+                <div class="nav-bottom">
+                    <button class="nav-btn" id="btn-logout" title="Logout"><i
+                            class="bi bi-box-arrow-right text-danger"></i></button>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <div class="app-content">
+
+                <header class="content-header">
+                    <div class="user-status">
+                        <div class="status-dot"></div>
+                        <div>
+                            <div class="user-name" id="display-name">Loading...</div>
+                            <div class="user-uid-wrapper" onclick="copyUid()" title="Click to Copy">
+                                <span id="display-uid">...</span>
+                                <i class="bi bi-copy copy-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="connection-status text-muted small">Connecting...</div>
+                </header>
+
+                <!-- TAB 1: DIALER -->
+                <div id="tab-dialer" class="tab-view active">
+                    <div class="dialer-container">
+                        <div class="dial-display-wrapper">
+                            <!-- Removed readonly, added autocomplete off -->
+                            <input type="text" id="dial-input" class="dial-display" placeholder="Enter UID"
+                                autocomplete="off">
+                            <div id="dialer-suggestions" class="dialer-suggestions">
+                                <!-- JS will populate suggestions here -->
+                            </div>
+                        </div>
+
+                        <div class="keypad-grid">
+                            <button class="key-btn" id="key-1" onclick="dialKey('1')">1</button>
+                            <button class="key-btn" id="key-2" onclick="dialKey('2')">2</button>
+                            <button class="key-btn" id="key-3" onclick="dialKey('3')">3</button>
+                            <button class="key-btn" id="key-4" onclick="dialKey('4')">4</button>
+                            <button class="key-btn" id="key-5" onclick="dialKey('5')">5</button>
+                            <button class="key-btn" id="key-6" onclick="dialKey('6')">6</button>
+                            <button class="key-btn" id="key-7" onclick="dialKey('7')">7</button>
+                            <button class="key-btn" id="key-8" onclick="dialKey('8')">8</button>
+                            <button class="key-btn" id="key-9" onclick="dialKey('9')">9</button>
+                            <button class="key-btn" id="key-ast" onclick="dialKey('*')">*</button>
+                            <button class="key-btn" id="key-0" onclick="dialKey('0')">0</button>
+                            <button class="key-btn" id="key-hash" onclick="dialKey('#')">#</button>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <!-- Changed function to backspace -->
+                            <button class="key-btn" onclick="backspaceDial()"><i class="bi bi-backspace"></i></button>
+                            <button class="call-btn" onclick="initiateManualCall()"><i
+                                    class="bi bi-telephone-fill"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: RECENTS -->
+                <div id="tab-recents" class="tab-view">
+                    <div class="section-header">
+                        <h3>Recent Calls</h3>
+                        <div class="filter-pills">
+                            <span class="pill active" onclick="filterRecents('all')">All</span>
+                            <span class="pill" onclick="filterRecents('missed')">Missed</span>
+                        </div>
+                    </div>
+                    <div id="recents-list-ul">
+                        <div class="text-center text-muted mt-5">No recent calls</div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: CONTACTS -->
+                <div id="tab-contacts" class="tab-view">
+                    <div class="section-header">
+                        <h3>Contacts</h3>
+                        <button class="btn-action" data-bs-toggle="modal" data-bs-target="#addFriendModal"><i
+                                class="bi bi-plus-lg"></i> Add</button>
+                    </div>
+                    <div id="contact-list-ul">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 4: GROUPS -->
+                <div id="tab-groups" class="tab-view">
+                    <div class="section-header">
+                        <h3>My Groups</h3>
+                        <div class="d-flex gap-2">
+                            <button class="btn-action" style="background: rgba(255,255,255,0.1);"
+                                onclick="openJoinModal()">Join</button>
+                            <button class="btn-action" onclick="openCreateGroupModal()"><i class="bi bi-plus-lg"></i>
+                                Create</button>
+                        </div>
+                    </div>
+                    <div id="group-list-ul">
+                        <div class="text-center text-muted mt-5">You have no groups</div>
+                    </div>
+                </div>
+
+                <!-- ... (Other modals) ... -->
+
+                <!-- TAB 5: SETTINGS (EXPANDED CONTROL CENTER) -->
+                <div id="tab-settings" class="tab-view">
+                    <h3 class="mb-4">Control Center</h3>
+
+                    <div class="settings-container">
+
+                        <!-- 1. Account Identity -->
+                        <div class="settings-card">
+                            <h4><i class="bi bi-person-badge text-primary"></i> Account Identity</h4>
+                            <div class="setting-row">
+                                <span class="setting-label">UID (Universal ID)</span>
+                                <span class="text-white font-monospace" id="settings-uid">...</span>
+                            </div>
+                            <div class="setting-row">
+                                <span class="setting-label">Registered Email</span>
+                                <span class="text-white" id="settings-email">...</span>
+                            </div>
+                        </div>
+
+                        <!-- 2. Privacy Rules -->
+                        <div class="settings-card">
+                            <h4><i class="bi bi-shield-check text-success"></i> Privacy Rules</h4>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="privacyRadio" id="priv-everyone"
+                                    value="everyone" checked>
+                                <label class="form-check-label text-white" for="priv-everyone">Allow Everyone
+                                    (Standard)</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="privacyRadio" id="priv-contacts"
+                                    value="contacts">
+                                <label class="form-check-label text-white" for="priv-contacts">Contacts Only
+                                    (Anti-Spam)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="privacyRadio" id="priv-dnd"
+                                    value="dnd">
+                                <label class="form-check-label text-white" for="priv-dnd">Do Not Disturb</label>
+                            </div>
+                        </div>
+
+                        <!-- 3. Audio Mixer -->
+                        <div class="settings-card">
+                            <h4><i class="bi bi-sliders text-warning"></i> Audio Mixer</h4>
+                            <div class="setting-row">
+                                <span class="setting-label"><i class="bi bi-bell me-2"></i>Ringtone Volume</span>
+                                <input type="range" class="form-range" id="vol-ringtone" min="0" max="100" value="80"
+                                    style="width: 150px;">
+                            </div>
+                            <div class="setting-row">
+                                <span class="setting-label"><i class="bi bi-telephone me-2"></i>Call Volume</span>
+                                <input type="range" class="form-range" id="vol-call" min="0" max="100" value="100"
+                                    style="width: 150px;">
+                            </div>
+                            <div class="setting-row">
+                                <span class="setting-label"><i class="bi bi-mic me-2"></i>Mic Sensitivity</span>
+                                <input type="range" class="form-range" id="vol-mic" min="0" max="100" value="75"
+                                    style="width: 150px;">
+                            </div>
+                        </div>
+
+                        <!-- 4. Video Preferences -->
+                        <div class="settings-card">
+                            <h4><i class="bi bi-camera-video text-info"></i> Video Preferences</h4>
+                            <div class="setting-row">
+                                <span class="setting-label">Default Camera State</span>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="vid-auto-start" checked>
+                                    <label class="form-check-label text-muted small">Start video automatically</label>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <span class="setting-label">Local Video</span>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="vid-mirror" checked>
+                                    <label class="form-check-label text-muted small">Mirror my video</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. Security Zone (Updated with Dedicated Button) -->
+                        <div class="settings-card" style="border-color: rgba(255, 118, 117, 0.3);">
+                            <h4><i class="bi bi-lock-fill text-danger"></i> Security Zone</h4>
+
+                            <div class="mb-3">
+                                <label class="form-label small">Current Password</label>
+                                <input type="password" id="sec-current" class="form-input mb-0" style="padding: 10px;"
+                                    placeholder="Required to authorize change">
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label small">New Password</label>
+                                    <input type="password" id="sec-new" class="form-input mb-0" style="padding: 10px;">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label small">Confirm New</label>
+                                    <input type="password" id="sec-confirm" class="form-input mb-0"
+                                        style="padding: 10px;">
+                                </div>
+                            </div>
+
+                            <!-- Dedicated Button -->
+                            <div class="text-end">
+                                <button class="btn-action" id="btn-change-password"
+                                    style="background: var(--danger); width: auto;">
+                                    Update Credentials
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Action Button (Centered & Sized Properly) -->
+                        <div class="text-center mt-4 mb-5">
+                            <button class="btn-action" id="btn-save-settings"
+                                style="padding: 12px 40px; font-size: 1rem; background: var(--primary);">
+                                <i class="bi bi-check2-circle"></i> Save Configuration
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CALL OVERLAY -->
+            <div id="state-incall" class="call-overlay">
+                <div class="video-wrapper">
+                    <!-- REMOTE: MUST NOT BE MUTED. MUST HAVE playsinline -->
+                    <video id="remote-video" autoplay playsinline style="width:100%; height:100%;"></video>
+
+                    <!-- LOCAL: MUST BE MUTED -->
+                    <video id="local-video" autoplay playsinline></video>
+                </div>
+                <div class="position-absolute top-0 w-100 text-center pt-5">
+                    <h2 id="call-partner">Unknown</h2>
+                    <div id="call-timer" class="text-primary font-monospace">00:00</div>
+                </div>
+                <div class="call-controls">
+                    <button class="ctrl-btn"><i class="bi bi-mic-mute"></i></button>
+                    <button class="ctrl-btn"><i class="bi bi-camera-video-off"></i></button>
+                    <button class="ctrl-btn hangup" onclick="endCall()"><i class="bi bi-telephone-x"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal: Add Friend (Improved Labels) -->
+    <div class="modal fade" id="addFriendModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">New Contact</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label">Target UID</label>
+                    <input type="text" id="input-friend-uid"
+                        class="form-control bg-dark text-white border-secondary mb-3" placeholder="e.g. 2310002451">
+
+                    <label class="form-label">Nickname (Optional)</label>
+                    <input type="text" id="input-friend-nick" class="form-control bg-dark text-white border-secondary"
+                        placeholder="e.g. Mom, Boss">
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-primary w-100" id="btn-save-friend">Save Contact</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Create Group -->
+    <div class="modal fade" id="createGroupModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Create Group</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label">Group Name</label>
+                    <input type="text" id="input-group-name" class="form-control bg-dark text-white border-secondary"
+                        placeholder="e.g. Study Buddies">
+                </div>
+                <div class="modal-footer border-0">
+                    <!-- ADDED ONCLICK HERE -->
+                    <button type="button" class="btn btn-primary w-100" onclick="createGroup()">Create & Join</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Join Group -->
+    <div class="modal fade" id="joinGroupModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Join Existing Group</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <label class="form-label">Group ID</label>
+                    <input type="text" id="input-join-gid" class="form-control bg-dark text-white border-secondary"
+                        placeholder="e.g. 9000123456">
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-primary w-100" onclick="joinGroup()">Join</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Group Management (Admin Panel) -->
+    <div class="modal fade" id="groupManageModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="modal-title" id="manage-group-name">Group Name</h5>
+                        <!-- Copy Group UID Feature -->
+                        <div class="user-uid-wrapper mt-1" onclick="copyGroupUid()" title="Click to Copy Group ID">
+                            <span id="manage-group-uid">ID: 0000</span>
+                            <i class="bi bi-copy copy-icon ms-2"></i>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <!-- Admin Controls -->
+                    <div id="admin-controls" class="mb-4 p-3 border border-secondary rounded"
+                        style="display:none; background: rgba(255,255,255,0.05);">
+                        <label class="form-label text-primary mb-2">Admin Settings</label>
+
+                        <!-- Rename -->
+                        <div class="d-flex gap-2 mb-3">
+                            <input type="text" id="edit-group-name"
+                                class="form-control bg-dark text-white border-secondary" placeholder="Rename Group">
+                            <button class="btn btn-sm btn-primary" onclick="renameGroup()">Save Name</button>
+                        </div>
+
+                        <hr class="border-secondary my-3">
+
+                        <!-- Add Member Section -->
+                        <label class="form-label small text-muted">Add Member</label>
+
+                        <!-- 1. Select from Contacts -->
+                        <select id="group-add-contact-select"
+                            class="form-select bg-dark text-white border-secondary mb-2">
+                            <option value="">Select from Contacts...</option>
+                            <!-- Populated by JS -->
+                        </select>
+
+                        <!-- 2. Or Manual Input -->
+                        <div class="d-flex gap-2">
+                            <input type="text" id="add-member-uid"
+                                class="form-control bg-dark text-white border-secondary"
+                                placeholder="Or enter UID manually">
+                            <button class="btn btn-sm btn-success" onclick="addMemberToGroup()">Add</button>
+                        </div>
+
+                        <!-- NEW: Danger Zone -->
+                        <!-- Delete Group -->
+                        <hr class="border-secondary my-3">
+                        <label class="form-label small text-danger">Danger Zone</label>
+                        <button class="btn btn-sm btn-outline-danger w-100" onclick="deleteGroup()">
+                            <i class="bi bi-trash3-fill me-2"></i> Delete Group
+                        </button>
+                    </div>
+
+                    <!-- Member List -->
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="text-muted m-0">Members</h6>
+                        <span class="badge bg-secondary" id="member-count">0</span>
+                    </div>
+
+                    <div id="group-members-list" style="max-height: 300px; overflow-y: auto;">
+                        <!-- JS Populates this -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> -->
+    <!-- <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/webrtc.js"></script>
+    <script src="js/app.js"></script> -->
+
+    <!-- 1. Bootstrap -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <!-- 2. Socket.IO (For WebRTC Signaling) -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+
+    <!-- 3. SweetAlert2 (For Popups) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- 4. Your Application Logic -->
+    <script src="js/api.js"></script>
+    <script src="js/webrtc.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

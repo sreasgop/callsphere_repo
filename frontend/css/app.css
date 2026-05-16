@@ -1,0 +1,745 @@
+/* =========================================
+   CALLSPHERE APP UI - V2.1 (REFINED)
+   ========================================= */
+
+@media (max-width: 600px) {
+  .app-shell {
+    height: 100vh !important;
+    width: 100vw !important;
+  }
+}
+
+
+
+:root {
+    --bg-dark: #050505;
+    --text-main: #ffffff;
+    --text-muted: #9ca3af;
+    --primary: #6c5ce7;
+    --secondary: #00d2d3;
+    --danger: #ff7675;
+    --success: #00b894;
+    --glass: rgba(20, 20, 25, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- ANIMATED BACKGROUND --- */
+.bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    z-index: -1;
+    animation: float 10s infinite alternate;
+}
+
+.orb-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--primary);
+    top: -150px;
+    left: -150px;
+}
+
+.orb-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--secondary);
+    bottom: -100px;
+    right: -100px;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(30px, 50px);
+    }
+}
+
+/* --- AUTH VIEW --- */
+.view-section {
+    /* display: none;  */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* .view-section.active { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+} */
+
+.auth-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+.brand-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.form-input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    padding: 15px;
+    border-radius: 12px;
+    color: white;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Standard Full Width Button (Login/Register) */
+.btn-primary {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+}
+
+/* Dashboard Action Button (Small, Auto Width) */
+.btn-action {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-action:hover {
+    background: #5b4cc4;
+    transform: translateY(-1px);
+}
+
+.auth-link {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 20px;
+    display: block;
+    cursor: pointer;
+}
+
+/* --- APP LAYOUT --- */
+.app-shell {
+    width: 80vw;
+    height: 95vh;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.app-nav {
+    width: 80px;
+    border-right: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.nav-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+.nav-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+}
+
+.nav-bottom {
+    margin-top: auto;
+}
+
+.app-content {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.content-header {
+    height: 85px;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    flex-shrink: 0;
+}
+
+.user-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--success);
+}
+
+.user-name {
+    font-weight: 600;
+    font-size: 1.85rem;
+}
+
+.user-uid-wrapper {
+    font-family: monospace;
+    color: var(--text-muted);
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.user-uid-wrapper:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.copy-icon {
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+
+.tab-view {
+    display: none;
+    padding: 30px;
+    overflow-y: auto;
+    height: 100%;
+    animation: fadeIn 0.3s;
+}
+
+.tab-view.active {
+    display: block;
+}
+
+/* --- DIALER --- */
+.dialer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    position: relative;
+}
+
+.dial-display-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 30px;
+}
+
+.dial-display {
+    font-size: 2rem;
+    color: white;
+    background: transparent;
+    border: none;
+    text-align: center;
+    width: 100%;
+    font-family: var(--font-main);
+    letter-spacing: 2px;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.dial-display:focus {
+    outline: none;
+    border-bottom-color: var(--primary);
+}
+
+/* Suggestions Dropdown */
+.dialer-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #1a1d21;
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+    display: none;
+    z-index: 10;
+}
+
+.suggestion-item {
+    padding: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.suggestion-item:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.key-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+.key-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: white;
+}
+
+.key-btn:active, .key-btn.pressed {
+    background: var(--primary);
+    transform: scale(0.95);
+    border-color: var(--primary);
+}
+
+.call-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--success);
+    color: white;
+    font-size: 1.8rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0, 184, 148, 0.4);
+    transition: 0.3s;
+}
+
+.call-btn:hover {
+    transform: scale(1.1);
+}
+
+/* --- RECENTS & CONTACTS --- */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.filter-pills {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px;
+    border-radius: 8px;
+    display: flex;
+}
+
+.pill {
+    padding: 5px 15px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border-radius: 6px;
+    color: var(--text-muted);
+    transition: 0.3s;
+}
+
+.pill.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-weight: 600;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+.list-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--glass-border);
+}
+
+.item-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.item-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.icon-btn:hover {
+    color: var(--success);
+    background: rgba(0, 184, 148, 0.1);
+}
+
+/* --- SETTINGS CARDS --- */
+.settings-container {
+    display: grid;
+    gap: 20px;
+}
+
+.settings-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.settings-card h4 {
+    margin-bottom: 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+}
+
+.setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.setting-row:last-child {
+    border-bottom: none;
+}
+
+.setting-label {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* --- MODAL STYLES --- */
+.modal-content {
+    background: #151515 !important;
+    border: 1px solid var(--glass-border) !important;
+    color: white !important;
+}
+
+.modal-header, .modal-footer {
+    border-color: var(--glass-border) !important;
+}
+
+.form-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* --- CALL OVERLAY --- */
+.call-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#remote-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#local-video {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 180px;
+    height: 120px;
+    background: #222;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    object-fit: cover;
+}
+
+.call-controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 15px 30px;
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+}
+
+.ctrl-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.ctrl-btn.hangup {
+    background: var(--danger);
+}
+
+.ctrl-btn:hover {
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   PREMIUM GLASS MODALS (OVERRIDE BOOTSTRAP)
+   ========================================= */
+
+/* 1. The Backdrop (Darker & Blurred) */
+.modal-backdrop.show {
+    opacity: 1;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px); /* Blurs the background app */
+    z-index: 1050 !important;
+}
+
+/* 2. The Modal Window (Glass Card) */
+.modal-dialog {
+    z-index: 1060 !important;
+}
+
+.modal-content {
+    background: rgba(20, 22, 27, 0.85) !important; /* Semi-transparent dark */
+    backdrop-filter: blur(24px) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 24px !important;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6), 
+                0 0 0 1px rgba(255,255,255,0.05) inset !important;
+    color: var(--text-main) !important;
+}
+
+/* 3. Header & Footer (Seamless) */
+.modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    padding: 25px 30px !important;
+}
+
+.modal-title {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #fff, #a5a5a5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+    padding: 20px 30px !important;
+}
+
+/* 4. Inputs inside Modals */
+.modal-body input.form-control,
+.modal-body select.form-select {
+    background-color: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: white !important;
+    border-radius: 12px;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.modal-body input.form-control:focus,
+.modal-body select.form-select:focus {
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.15) !important;
+    color: white !important;
+}
+
+/* Fix Placeholder Text Color */
+.modal-body input::placeholder {
+    color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* 5. Dropdown Options (The trickiest part) */
+.modal-body select.form-select option {
+    background-color: #1a1d21;
+    color: white;
+    padding: 10px;
+}
+
+/* 6. Close Button (White) */
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    opacity: 0.5;
+    transition: 0.2s;
+}
+.btn-close:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+/* 7. Specific Tweaks for Admin Panel */
+#admin-controls {
+    background: rgba(108, 92, 231, 0.05) !important;
+    border: 1px solid rgba(108, 92, 231, 0.2) !important;
+    border-radius: 16px !important;
+}
+
+#group-members-list {
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    padding: 5px;
+}
+
+#group-members-list .border-bottom {
+    border-bottom-color: rgba(255,255,255,0.05) !important;
+}
+
